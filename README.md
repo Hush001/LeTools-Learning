@@ -93,11 +93,15 @@ dataset:
   task_description: "Pick and Place"
 ```
 
+
+
 ```bash
 python kuavo_data/CvtRosbag2Lerobot.py
 ```
 
 > 输出目录：`/path/to/output_parent/lerobot` · 详情见 [数据准备](https://www.letools.lejurobot.com/docs.html#tutorials/data_preparation.md)
+
+
 
 ---
 

@@ -6,6 +6,7 @@ env:
   control_mode: joint
   include_waist: true
   waist_state_index: 12
+  head_init: null  # 由 challenge_task.py 按数采状态设置为 [0°, 20°]，部署不再覆盖。
   arm_state_keys: ["joint_q", "gripper", "waist"]
   ros_rate: 10
   direct_to_wbc: false
@@ -15,8 +16,8 @@ env:
 
 inference:
   go_bag_path: null
-  policy_type: client
-  pretrained_path: /path/to/checkpoint
+  policy_type: act
+  pretrained_path: /workspace/leju-kuavo-challenge-cup-2026/LeTools-Learning/checkpoint/scene1/act/checkpoint-80000/pretrained_model
   eval_episodes: 10
   max_episode_steps: 200
   task_prompt: "Pick and Place"

@@ -265,6 +265,16 @@ class KuavoBaseRosEnv(gym.Env):
         self._reset_eef()
         if self.include_waist:
             self._enable_waist_control()
+        if self.which_arm != 'both':
+            current_arm = np.asarray(
+                self.robot_state.arm_joint_state().position, dtype=np.float64
+            )
+            if current_arm.shape != (14,):
+                raise ValueError(
+                    f"Expected 14 current arm joints, got shape {current_arm.shape}"
+                )
+            self.arm_init = current_arm.copy()
+            log_robot.info("Recorded current uncontrolled-arm hold pose")
 
         # === 平均当前观测和位姿 ===
         avg_data = self._compute_average_state(average_num=10)

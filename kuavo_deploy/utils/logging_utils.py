@@ -5,6 +5,20 @@ from datetime import datetime
 from typing import Dict, Optional
 from termcolor import colored
 
+
+def _patch_ros_logger_find_caller() -> None:
+    """Avoid ROS Noetic's findCaller loop hanging on modern Python."""
+    logger_class = logging.getLoggerClass()
+    if (
+        logger_class.__name__ == "RospyLogger"
+        and logger_class.__module__ == "rosgraph.roslogging"
+    ):
+        logger_class.findCaller = logging.Logger.findCaller
+
+
+_patch_ros_logger_find_caller()
+
+
 class ColoredFormatter(logging.Formatter):
     """自定义彩色日志格式化器"""
     
@@ -138,6 +152,7 @@ class LoggerManager:
     def get_logger(self, name: str) -> logging.Logger:
         """获取或创建logger"""
         if name not in self.loggers:
+            _patch_ros_logger_find_caller()
             logger = logging.getLogger(name)
             logger.setLevel(self.log_level)
             logger.handlers.clear()
@@ -185,6 +200,8 @@ def setup_logger(name: str, level: int = logging.INFO, log_file: Optional[str] =
     Returns:
         配置好的日志记录器
     """
+    _patch_ros_logger_find_caller()
+
     # 获取全局日志管理器
     log_manager = get_log_manager(log_dir=None, log_level="INFO", custom_loggers=None, save_to_file=save_to_file)
     

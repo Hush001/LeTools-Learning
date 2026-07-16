@@ -305,11 +305,11 @@ def main():
             interactive_controller()
 
         if sub_choice == "1":
-            start_task(["python3", str(script), "--task", "go", "--config", config_path])
+            start_task([sys.executable, "-u", str(script), "--task", "go", "--config", config_path])
         elif sub_choice == "2":
-            start_task(["python3", str(script), "--task", "run", "--config", config_path])
+            start_task([sys.executable, "-u", str(script), "--task", "run", "--config", config_path])
         elif sub_choice == "3":
-            start_task(["python3", str(auto_test), "--task", "auto_test", "--config", config_path])
+            start_task([sys.executable, "-u", str(auto_test), "--task", "auto_test", "--config", config_path])
         elif sub_choice == "4":
             bag_path = input("请输入 bag 路径（留空则使用 inference.go_bag_path）: ").strip()
             # plot_choice = input("是否保存 action 对比曲线？(y/N): ").strip().lower()
